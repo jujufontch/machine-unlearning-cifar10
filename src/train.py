@@ -82,14 +82,11 @@ def main():
     torch.manual_seed(42)
 
     train_set, test_set = get_datasets()
-    # if mode == "retrain": use the retain set instead of train_set
     if args.mode == "retrain":
         _, train_set = split_forget_retain(train_set, args.forget_class)
-            # TEMPORARY: small subset for quick local test – remove before Kaggle!
     train_set = Subset(train_set, range(500))
     test_set = Subset(test_set, range(200))
 
-    #  DataLoaders (batch_size=128, shuffle=True for train, False for test)
     train_loader =DataLoader(train_set, batch_size=128, shuffle=True)
     test_loader = DataLoader(test_set, batch_size=128, shuffle=False)
     
