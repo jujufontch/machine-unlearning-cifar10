@@ -81,7 +81,7 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(42)
 
-    train_set, test_set = get_datasets()
+    
     if args.mode == "retrain":
         _, train_set = split_forget_retain(train_set, args.forget_class)
     train_set = Subset(train_set, range(500))
