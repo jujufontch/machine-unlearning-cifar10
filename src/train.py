@@ -81,11 +81,10 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(42)
 
-    
+    train_set, test_set = get_datasets()
     if args.mode == "retrain":
         _, train_set = split_forget_retain(train_set, args.forget_class)
-    train_set = Subset(train_set, range(500))
-    test_set = Subset(test_set, range(200))
+    
 
     train_loader =DataLoader(train_set, batch_size=128, shuffle=True)
     test_loader = DataLoader(test_set, batch_size=128, shuffle=False)
