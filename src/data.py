@@ -5,26 +5,10 @@ from torch.utils.data import Subset
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
 
-
 def get_eval_train_set(root="./data"):
-    train_data = datasets.CIFAR10(
-    root=root, # where to download data to?
-    train=True,# get training data
-    download=True, # download data if it doesn't exist on disk
-    transform=get_transforms(train=False), # images come as PIL format, we want to turn into Torch tensors
-    target_transform=None # you can transform labels as well
-    )
-    
-    # Setup testing data
-    test_data = datasets.CIFAR10(
-    root=root,
-    train=False, # get test data
-    download=True,
-    transform=get_transforms(train=False)
-     )
-    
-    return train_data, test_data 
-    
+    eval_train = datasets.CIFAR10(root=root, train=True, download=True,
+                                  transform=get_transforms(train=False))
+    return eval_train
 
 
 def get_datasets(root="./data"):
